@@ -1,0 +1,82 @@
+# ================================
+# Compiled files
+# ================================
+*.class
+*.jar
+*.war
+*.ear
+*.apk
+*.aab
+
+# ================================
+# Build folders
+# ================================
+/build/
+/out/
+/target/
+
+# ================================
+# Gradle
+# ================================
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+/buildCache/
+
+# ================================
+# Android Studio
+# ================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.local.properties
+
+# ================================
+# Logs
+# ================================
+*.log
+
+# ================================
+# OS generated files
+# ================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ================================
+# Kotlin
+# ================================
+*.kotlin_module
+
+# ================================
+# IntelliJ
+# ================================
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/libraries
+
+# ================================
+# NDK / CMake
+# ================================
+.externalNativeBuild/
+.cxx/
+
+# ================================
+# Temporary files
+# ================================
+*.tmp
+*.swp
+*~
+
+# ================================
+# Environment files
+# ================================
+.env
+
+
+app/google-services.json
+app/src/debug/google-services.json
+app/src/release/google-services.json
