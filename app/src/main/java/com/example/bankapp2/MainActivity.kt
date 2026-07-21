@@ -13,6 +13,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var balance: Button
 
     private lateinit var reset: Button
+
+    private lateinit var title: TextView
     private lateinit var listView: ListView
 
     private var currentBalance = 1000
@@ -23,7 +25,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        title = findViewById(R.id.tvTitle)
         amount = findViewById(R.id.etAmount)
         deposit = findViewById(R.id.btnDeposit)
         withdraw = findViewById(R.id.btnWithdraw)
@@ -40,6 +42,7 @@ class MainActivity : AppCompatActivity() {
         deposit.setOnClickListener {
 
             val money = amount.text.toString().toIntOrNull()
+            title.text = "Last Action : Deposit"
 
             if (money != null) {
                 currentBalance += money
@@ -52,6 +55,7 @@ class MainActivity : AppCompatActivity() {
         withdraw.setOnClickListener {
 
             val money = amount.text.toString().toIntOrNull()
+            title.text = "Last Action : Withdraw"
 
             if (money != null) {
 
@@ -70,7 +74,9 @@ class MainActivity : AppCompatActivity() {
 
         balance.setOnClickListener {
 
+
             history.add("Current Balance : ₹$currentBalance")
+            title.text = "Balance Checked"
             adapter.notifyDataSetChanged()
         }
         reset.setOnClickListener {
