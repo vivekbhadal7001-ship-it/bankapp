@@ -11,6 +11,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var deposit: Button
     private lateinit var withdraw: Button
     private lateinit var balance: Button
+
+    private lateinit var reset: Button
     private lateinit var listView: ListView
 
     private var currentBalance = 1000
@@ -27,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         withdraw = findViewById(R.id.btnWithdraw)
         balance = findViewById(R.id.btnBalance)
         listView = findViewById(R.id.listView)
+        reset = findViewById(R.id.btnReset)
 
         adapter = ArrayAdapter(this,
             android.R.layout.simple_list_item_1,
@@ -69,6 +72,15 @@ class MainActivity : AppCompatActivity() {
 
             history.add("Current Balance : ₹$currentBalance")
             adapter.notifyDataSetChanged()
+        }
+        reset.setOnClickListener {
+
+            currentBalance = 1000
+            history.clear()
+            history.add("Account Reset")
+            history.add("Current Balance : ₹$currentBalance")
+            adapter.notifyDataSetChanged()
+
         }
     }
 }
